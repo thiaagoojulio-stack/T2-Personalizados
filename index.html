@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- 1. Configurações básicas da página -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Primeira Página</title>
+
+  <!-- 2. Estilos (CSS) -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #f7f7f9;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1.25rem;
+    }
+
+    header nav a:hover { text-decoration: underline; }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: #e0e7ff;
+    }
+
+    .hero h1 { font-size: 2.25rem; margin-bottom: .75rem; }
+
+    .botao {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: .75rem 1.5rem;
+      background: #1e3a8a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .botao:hover { background: #172e6e; }
+
+    section { max-width: 960px; margin: 3rem auto; padding: 0 1.5rem; }
+
+    section h2 { margin-bottom: 1rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+    }
+
+    form { display: grid; gap: .75rem; max-width: 480px; }
+
+    input, textarea {
+      padding: .65rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    #mensagem-enviada { color: #15803d; font-weight: bold; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #1e3a8a;
+      color: #fff;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 3. Cabeçalho com menu -->
+  <header>
+    <strong>Minha Marca</strong>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <!-- 4. Destaque principal -->
+  <div class="hero">
+    <h1>Bem-vindo à minha página!</h1>
+    <p>Este é um modelo simples em HTML, CSS e JavaScript.</p>
+    <a href="#contato" class="botao">Fale comigo</a>
+  </div>
+
+  <!-- 5. Seção Sobre -->
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <p>Escreva aqui um texto sobre você ou sua empresa.</p>
+  </section>
+
+  <!-- 6. Seção de serviços em cartões -->
+  <section id="servicos">
+    <h2>Serviços</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Serviço 1</h3>
+        <p>Descrição curta do serviço.</p>
+      </div>
+      <div class="card">
+        <h3>Serviço 2</h3>
+        <p>Descrição curta do serviço.</p>
+      </div>
+      <div class="card">
+        <h3>Serviço 3</h3>
+        <p>Descrição curta do serviço.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Formulário de contato -->
+  <section id="contato">
+    <h2>Contato</h2>
+    <form id="form-contato">
+      <input type="text" id="nome" placeholder="Seu nome" required>
+      <input type="email" id="email" placeholder="Seu e-mail" required>
+      <textarea id="texto" rows="4" placeholder="Sua mensagem" required></textarea>
+      <button type="submit" class="botao">Enviar</button>
+      <p id="mensagem-enviada"></p>
+    </form>
+  </section>
+
+  <!-- 8. Rodapé -->
+  <footer>
+    <p>&copy; <span id="ano"></span> Minha Marca. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- 9. Interatividade (JavaScript) -->
+  <script>
+    // Ano atual no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Formulário: mostra uma mensagem de confirmação (não envia para lugar nenhum)
+    document.getElementById('form-contato').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value;
+      document.getElementById('mensagem-enviada').textContent =
+        'Obrigado, ' + nome + '! Sua mensagem foi registrada.';
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
